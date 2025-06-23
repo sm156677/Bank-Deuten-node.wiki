@@ -9,6 +9,7 @@ These: 20% der Daten werden in Excel verwaltet.
 * Kann auch mit größeren und stetig wachsenden Datenmengen umgehen. Excel ist begrenzt und wird ggf. langsamer.
 * Bei gleichzeitiger Bearbeitung sind in Excel ggf. Sperrungen der Datei möglich.
 * In Excel sind die Daten unter umständen redundant. Datenbanken vermeiden Redundanz. Redundanz bedeutet, dass Daten mehrfach gespeichert werden und sich dadurch evtl. widersprechen. 
+*In Datenbanken kann man verhindern, dass Daten gelöscht werden, die an anderer Stelle noch benötigt werden.
 
 Beispiel zur Redundanz in Excel:
 ```
@@ -59,11 +60,30 @@ Lösung #2: Künstlername + CDTitel + Liedname werden zum zusammengesetzten PK.
 ```
 CD-Sammlung (_**Künstlername**_, Geburtsdatum, _**CDTitel**_, Label, LandKürzel, Land, _**Liedname**_, Spieldauer)
 
+### Wir bringen die CD-Sammlung in Schritt 2 nach 2NF
+
 ## Forderungen der 2NF nach Codd
 
 * Tabelle muss bereits in 1NF sein.
 * Alle nicht Schlüssel-Attribute müssen vollständig abhängig vom Primärschlüssel der Tabelle sein.
 
-```
-Wir bringen die CD-Sammlung in Schritt 2 nach 2NF
-```
+Für jedes Nichtschlüsselatriut wird die Frage gestellt: "Können sie mir den Wert geben, wenn ich nur einen Teil des PK habe?"
+
+Also konkret: können sie mir das Geburtsdatum geben, wenn ich ihnen nur den Künstlernamen gebe.
+
+Wenn die Antwort ja ist, wird das Nichtschlüsselatribut in eine neue Tabelle verschoben. Der Künstlername wird der Primärschlüssel der neuen Tabelle.
+
+Die Tabellen sehen jetzt so aus:
+
+CD-Sammlung (_**Künstlername**_, _**CDTitel**_, _**Liedname**_)
+
+Künstler (_**Künstlername**_, Geburtsdatum)
+
+KünstlerCD (_**Künstlername**_, _**CDTitel**_,Label, LandKürzel, Land, Spieldauer)
+
+
+### Wir bringen die Tabelle in 3NF.
+1. Tabelle muss in 2NF sein.
+2. Es darf keine Abhängigkeiten zwischen Nichtschlüsselatributen geben.
+
+Für jedes Nichtschlüsselatribut ist die Frage zu stellen: "Können sie mir den Wert nennen, wenn ich den Wert eines anderen Nichtschlüssel
