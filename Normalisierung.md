@@ -58,7 +58,7 @@ Lösung #2: Künstlername + CDTitel + Liedname werden zum zusammengesetzten PK.
 |Santana          | 20.7.47      | Best of     | TCM   | Bra        | Brasilien | Europa                | 56:32      |
 |Santana          | 20.7.47      | Best of     | TCM   | Bra        | Brasilien | Aqua Marine           | 56:32      |
 ```
-CD-Sammlung (_**Künstlername**_, Geburtsdatum, _**CDTitel**_, Label, LandKürzel, Land, _**Liedname**_, Spieldauer)
+1NF_CD-Sammlung (_**Künstlername**_, Geburtsdatum, _**CDTitel**_, Label, LandKürzel, Land, _**Liedname**_, Spieldauer)
 
 ### Wir bringen die CD-Sammlung in Schritt 2 nach 2NF
 
@@ -74,16 +74,36 @@ Also konkret: können sie mir das Geburtsdatum geben, wenn ich ihnen nur den Kü
 Wenn die Antwort ja ist, wird das Nichtschlüsselatribut in eine neue Tabelle verschoben. Der Künstlername wird der Primärschlüssel der neuen Tabelle.
 
 Die Tabellen sehen jetzt so aus:
-
-CD-Sammlung (_**Künstlername**_, _**CDTitel**_, _**Liedname**_)
+```
+2NF_CD-Sammlung (_**Künstlername**_, _**CDTitel**_, _**Liedname**_)
 
 Künstler (_**Künstlername**_, Geburtsdatum)
 
 KünstlerCD (_**Künstlername**_, _**CDTitel**_,Label, LandKürzel, Land, Spieldauer)
-
+```
 
 ### Wir bringen die Tabelle in 3NF.
 1. Tabelle muss in 2NF sein.
-2. Es darf keine Abhängigkeiten zwischen Nichtschlüsselatributen geben.
+2. Es darf keine Abhängigkeiten zwischen Nichtschlüsselattributen geben.
 
-Für jedes Nichtschlüsselatribut ist die Frage zu stellen: "Können sie mir den Wert nennen, wenn ich den Wert eines anderen Nichtschlüssel
+Für jedes Nichtschlüsselattribut ist die Frage zu stellen: "Können sie mir den Wert nennen, wenn ich den Wert eines anderen Nichtschlüsselattributs gebe?"
+
+Konkret: "Können sie mir das Land nennen, wenn ich Ihnen "DE" gebe?"
+
+```
+3NF_CD-Sammlung (_**Künstlername**_, _**CDTitel**_, _**Liedname**_)
+
+3NF_Künstler (_**Künstlername**_, Geburtsdatum)
+
+KünstlerCD (_**Künstlername**_, _**CDTitel**_,Label, LandKürzel, Spieldauer)
+
+3NF_Land (Land, _Landkürzel_)
+3NF_Label (
+...
+```
+
+Die Tabelle CD-Sammlung hat keine Nichtschlüsselattribute, also ist die Tabelle automatisch in 3NF wenn sie in 2NF ist.
+
+Künstler hat nur ein Nichtschlüsselattribut, also ist die Tabelle automatisch in 3NF, wenn sie in 2NF ist.
+
+Das Land ist abhängig vom Landkürzel. Sprich, wenn ich DE nenne, weiß ich, dass das Land Deutschland gemeint ist. Das abhängige Attribut wird nun ausgeschnitten und in eine neue Tabelle eingeführt. Das neue Attribut, von dem es abhängt wird zum neuen Schlüsselattriebut.
