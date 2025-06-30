@@ -4,9 +4,19 @@
 
 ## Vorgehen: alle Attribute werden gesammelt:
 
+## Bringe die Tabelle nach 1NF!
+
 ```
-Zeugnis (Nachname, Vorname, Geburtsdaten, Geburtsort, Beruf,  Fachklasse, Schuljahr, Halbjahr. Fehlstd, Unentschuldigtefehlstd. Fächer, Noten, Zeugnisdatum, Bestanden, Schulleitung, Klassenleitung, Bemerkung, Ausstellungsort, Lernbereich)
+Zeugnis (_Nachname_, _Vorname_,  _Schuljahr_, _Halbjahr_, _Geburtsdaten_, Geburtsort, Beruf,  Fachklasse, _Halbjahr_, Fehlstd, Unentschuldigtefehlstd, _Fächer_, Noten, Zeugnisdatum, Bestanden, Schulleitung, Klassenleitung, Bemerkung, Ausstellungsort, Lernbereich)
 ```
 
-## Bringe die Tabelle nach 1NF!
+
+## Bringe die Tabelle nach 2NF!
+
+
+```
+Zeugnis (_Nachname_, _Vorname_,  _Schuljahr_, _Halbjahr_, _Geburtsdaten_, Beruf,  Fachklasse, _Halbjahr_, Fehlstd, Unentschuldigtefehlstd, _Fächer_, Noten, Zeugnisdatum, Bestanden, Schulleitung, Klassenleitung, Bemerkung, Ausstellungsort, Lernbereich)
+
+Student ( _Nachname_, _Vorname_, _Geburtsdaten_, Geburtsort)
+```
 
